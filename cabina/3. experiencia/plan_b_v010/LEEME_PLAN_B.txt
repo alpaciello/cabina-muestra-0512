@@ -1,0 +1,17 @@
+PLAN B de la muestra (05/12/2026): la cabina v0.10, lista para abrir.
+
+Se abre con ABRIR_MUESTRA_PLAN_B.bat (en la carpeta de arriba, "3. experiencia"; en la Mac, el .command).
+Usarla solo si la version nueva (v0.11 con todo lo de la noche) no anda. Ver CHECKLIST_MUESTRA.md, "Plan B".
+
+Es una copia de _versiones/cabina_v0.10/ (3actos.html, guion.js, cabina/ y motor_v12/). La copia archivada no abre
+desde _versiones/ porque busca la libreria del tracking y el modelo una carpeta mas arriba. Aca se cambiaron SOLO
+esas rutas (una carpeta mas arriba), nada mas:
+- 3actos.html: las 3 lineas del "importmap" (../2. tracking webcam/ -> ../../2. tracking webcam/)
+- motor_v12/app.js: MODEL_URL, TEX_DIR (../1. tiesme modelo/ -> ../../1. tiesme modelo/) y LIB (un ../ mas)
+- motor_v12/cara.js: BASE (../1. tiesme modelo/ -> ../../1. tiesme modelo/)
+- cabina/audio.js: DIR -> ../../audio/ = la misma carpeta "3. experiencia/audio/" de la version nueva, asi usa las
+  voces grabadas (los nombres de la v0.10 son los de PLANILLA_VOCES_v010.md).
+
+Usa el mismo servidor, el mismo puerto (8090) y el mismo perfil de Chrome que la version nueva: el permiso de la
+camara y el giro de la imagen (tecla O) ya quedan. Las partidas se graban igual en 2. tracking webcam/_pruebas/cabina/.
+No tiene lo de la v0.11 ni lo que entro despues (despertar de Blender, grafica nueva, fondo nuevo).

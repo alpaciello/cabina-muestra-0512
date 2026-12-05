@@ -1,0 +1,158 @@
+/* =====================================================================================================================
+   R01 (05/12) — gráfica de la revisión 01: menú (R01-01), Zzz (R01-02), ícono de auriculares (R01-08), ¡SALIÓ! (R01-14).
+   Lo usan la maqueta (_herramientas/maqueta_grafica_r01.html) y la cabina (pantalla.js lo carga SOLO si
+   guion.grafica.r01 está prendido; apagado, la cabina queda exactamente como antes). Medidas en --u (1 % del alto de la
+   pantalla 9:16), igual que cabina.css. Las clases son propias (r01-…) para no pisar las reglas viejas.
+   ===================================================================================================================== */
+
+/* ---------------------------------------------------------------- letras collage (título A, Zzz A, ¡SALIÓ! B) */
+.r01-l { position: relative; display: inline-grid; place-items: center; box-sizing: border-box; vertical-align: middle;
+  width: calc(var(--u) * var(--w, 6.4)); height: calc(var(--u) * var(--h, 8.2)); margin: 0 calc(var(--u) * -.25);
+  background: var(--bg) var(--bp, 50% 50%) / cover; color: var(--c, #fff);
+  font: var(--fs-estilo, normal) var(--fw, 400) calc(var(--u) * var(--fs, 6.6)) / 1 var(--f, "VCR", monospace);
+  letter-spacing: 0; text-transform: none; clip-path: polygon(var(--clip)); transform: translateY(calc(var(--u) * var(--dy, 0))) rotate(var(--rot, 0deg));
+  text-shadow: var(--ts, none); animation: r01Tiembla var(--tt, 1.1s) steps(1) var(--td, 0s) infinite; }
+/* recorte: la letra misma es de la tela, con el borde blanco del papel recortado (no lleva fondo) */
+.r01-l.rec { background: none; clip-path: none; }
+.r01-l.rec > span { background: var(--bg) var(--bp, 50% 50%) / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(calc(var(--u) * .3) 0 0 #fff) drop-shadow(calc(var(--u) * -.3) 0 0 #fff) drop-shadow(0 calc(var(--u) * .3) 0 #fff) drop-shadow(0 calc(var(--u) * -.3) 0 #fff); }
+/* stop-motion: cada letra cambia un poquito de ángulo cada tanto, como un collage animado cuadro a cuadro */
+@keyframes r01Tiembla { 0%, 49% { transform: translateY(calc(var(--u) * var(--dy, 0))) rotate(var(--rot, 0deg)); }
+  50%, 100% { transform: translateY(calc(var(--u) * var(--dy, 0))) rotate(calc(var(--rot, 0deg) + var(--tw, 1.5deg))); } }
+.r01-fila { display: flex; justify-content: center; align-items: center; filter: drop-shadow(0 calc(var(--u) * .55) 0 rgba(0, 22, 74, .9)); }
+
+/* ---------------------------------------------------------------- R01-01 título A: collage */
+.r01-tit { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.r01-titA { gap: calc(var(--u) * .3); }
+.r01-titA .y { margin: calc(var(--u) * -1.2) 0; z-index: 2; }
+.r01-titA .sub { margin-top: calc(var(--u) * 1.6); gap: calc(var(--u) * .4); }
+.r01-titA .sub .r01-l { --h: 4.6; --fs: 3.3; width: auto; padding: 0 calc(var(--u) * 1.3); margin: 0; }
+.r01-titA .punto { width: calc(var(--u) * 4.2); height: calc(var(--u) * 2); display: block; }
+.r01-titA .punto path { fill: none; stroke: #111; stroke-width: 2.4; stroke-linejoin: round; }
+.r01-titA .punto line { stroke: #fff6d0; stroke-width: 1.6; }
+
+/* ---------------------------------------------------------------- R01-01 título B: placa azul, letras amarillas */
+.r01-titB { position: relative; }
+.r01-titB .placa { position: relative; background: linear-gradient(90deg, #0052cc, #00164a); border: calc(var(--u) * .45) solid #fff; border-radius: calc(var(--u) * 3);
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 3.4) calc(var(--u) * 1.8) calc(var(--u) * 9); box-shadow: 0 calc(var(--u) * .6) 0 rgba(0, 10, 40, .55); text-align: center; }
+.r01-titB .l1, .r01-titB .l2 { font: 400 calc(var(--u) * 6.4) / 1 "VCR", monospace; color: #ffe14a; letter-spacing: .04em; white-space: nowrap;
+  text-shadow: calc(var(--u) * .45) calc(var(--u) * .45) 0 #00164a; }
+.r01-titB .l2 { font-size: calc(var(--u) * 4.6); margin-top: calc(var(--u) * .6); }
+.r01-titB .richie { position: absolute; left: calc(var(--u) * -3.2); top: calc(var(--u) * -3); width: calc(var(--u) * 12.5); transform: rotate(-10deg);
+  filter: drop-shadow(0 calc(var(--u) * .5) 0 rgba(0, 10, 40, .6)); animation: r01Cabecea 2.6s ease-in-out infinite; }
+@keyframes r01Cabecea { 50% { transform: rotate(-4deg) translateY(calc(var(--u) * -.4)); } }
+.r01-titB .sub { margin-top: calc(var(--u) * 1.4); font: 400 calc(var(--u) * 2.8) / 1 "VCR", monospace; color: #fff; background: #00164a; border: calc(var(--u) * .35) solid #ffe14a;
+  border-radius: calc(var(--u) * 1.4); padding: calc(var(--u) * .7) calc(var(--u) * 2); transform: rotate(-3deg); letter-spacing: .08em; }
+/* brillo que cruza el amarillo (como la placa de arriba) */
+.r01-titB .l1, .r01-titB .l2 { position: relative; }
+.r01-titB .l1::after, .r01-titB .l2::after { content: attr(data-t); position: absolute; inset: 0; color: transparent; text-shadow: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text;
+  animation: r01Brillo 3.2s linear 1s infinite; }
+@keyframes r01Brillo { 0% { background-position: 120% 0; } 40%, 100% { background-position: -20% 0; } }
+
+/* la placa de abajo del menú: azul con letras amarillas (las dos opciones) */
+.r01-pasa { font: 400 calc(var(--u) * 2.1) "VCR", monospace !important; color: #ffe14a !important; background: linear-gradient(90deg, #0052cc, #00164a) !important;
+  border: calc(var(--u) * .34) solid #fff !important; border-radius: calc(var(--u) * 1.6) !important; padding: calc(var(--u) * .9) calc(var(--u) * 2.2) !important;
+  text-shadow: calc(var(--u) * .25) calc(var(--u) * .25) 0 #00164a !important; letter-spacing: .03em !important; box-shadow: 0 calc(var(--u) * .4) 0 rgba(0, 10, 40, .55);
+  margin-top: 0 !important; animation: r01Llama 2.4s ease-in-out infinite !important; text-transform: none; }
+@keyframes r01Llama { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(.94); } 90% { transform: scale(1.04); } }
+
+/* ---- en la cabina: el título nuevo arriba, la imagen de la cortina abajo y la placa al pie (pantalla.js pone .r01) */
+#cabTitulo.r01 { justify-content: space-between; padding: calc(var(--u) * 9) 0 calc(var(--u) * 6); box-sizing: border-box; }
+#cabTitulo.r01 .logo, #cabTitulo.r01 .sub { display: none; }
+/* la cortina nueva: al asomarse se levanta (sin aplastar la imagen impresa) */
+#cabTelon.r01.rendija .tela { transform: translateY(-12%); }
+
+/* ---------------------------------------------------------------- R01-02 Zzz */
+.r01-zzz { position: absolute; width: 0; height: 0; pointer-events: none; }
+.r01-zzz > * { position: absolute; left: 0; bottom: 0; animation: r01Sube 3s ease-in-out infinite; animation-delay: calc(var(--i) * .75s + var(--d0, 0s)); opacity: 0; }
+@keyframes r01Sube { 0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(var(--r0, 0deg)); } 18% { opacity: 1; transform: translate(calc(var(--u) * .6), calc(var(--u) * -1)) scale(1) rotate(var(--r1, 0deg)); }
+  70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--u) * 3.2), calc(var(--u) * -6.5)) scale(.85) rotate(var(--r0, 0deg)); } }
+/* A: tres papelitos recortados de las telas */
+.r01-zzzA { filter: drop-shadow(0 calc(var(--u) * .35) 0 rgba(0, 22, 74, .9)); }
+.r01-zzzA .r01-l { --w: 3.6; --h: 4.4; --fs: 3.6; margin: 0; }
+.r01-zzzA .r01-l:nth-child(2) { --w: 2.9; --h: 3.5; --fs: 2.8; }
+.r01-zzzA .r01-l:nth-child(3) { --w: 2.3; --h: 2.8; --fs: 2.2; }
+/* B: pixel art, sube a saltitos como en un juego viejo */
+.r01-zzzB img { width: calc(var(--u) * 3.4); image-rendering: pixelated; animation-timing-function: steps(6); filter: drop-shadow(calc(var(--u) * .3) calc(var(--u) * .3) 0 #00164a); }
+.r01-zzzB img:nth-child(2) { width: calc(var(--u) * 2.6); }
+.r01-zzzB img:nth-child(3) { width: calc(var(--u) * 1.9); }
+
+/* ---------------------------------------------------------------- R01-08 auriculares (van dentro de .icono, que flota) */
+.r01-auri { width: 1.25em !important; height: auto !important; display: block; image-rendering: pixelated; }
+.r01-auri.collage { width: 1.35em !important; }
+
+/* ---------------------------------------------------------------- R01-14 ¡SALIÓ! */
+/* la placa (el medidor) en modo festejo: base azul oscura, amarillo dominante. El fondo pasa a un ::before para que los
+   rayos puedan ir DETRÁS de la placa. :is(#cabMedidor, …) le da a estas reglas el peso suficiente para pisar las viejas. */
+:is(#cabMedidor, .r01-medidor).r01-salio.salio { background: transparent; border-color: transparent; box-shadow: none; overflow: visible; }
+:is(#cabMedidor, .r01-medidor).r01-salio.salio::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #0b2a7a, #00164a 70%); border: calc(var(--u) * .45) solid #ffe14a;
+  box-shadow: 0 calc(var(--u) * .5) 0 rgba(0, 10, 40, .6), 0 0 calc(var(--u) * 3) rgba(255, 214, 60, .55); }
+:is(#cabMedidor, .r01-medidor).r01-salio.salio { animation: r01Festeja .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes r01Festeja { 0% { transform: scale(1); } 45% { transform: scale(1.28) rotate(-2deg); } 100% { transform: scale(1.16) rotate(0deg); } }
+:is(#cabMedidor, .r01-medidor).r01-salio.salio .gran { position: relative; background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #ffe14a; font: 400 calc(var(--u) * 4.6) / 1 "VCR", monospace; letter-spacing: .06em;
+  text-shadow: calc(var(--u) * .18) calc(var(--u) * .18) 0 #c98a00, calc(var(--u) * .36) calc(var(--u) * .36) 0 #00164a, calc(var(--u) * .54) calc(var(--u) * .54) 0 #00164a;
+  animation: r01Golpe .42s cubic-bezier(.3, 1.7, .5, 1) both; }
+:is(#cabMedidor, .r01-medidor).r01-salio.salio .gran::after { content: attr(data-t); position: absolute; inset: 0; color: transparent; text-shadow: none;
+  background: linear-gradient(100deg, transparent 38%, #fff 50%, transparent 62%) 120% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text;
+  animation: r01Brillo 1.3s linear .35s infinite; }
+@keyframes r01Golpe { 0% { transform: scale(2.2); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+/* rayos amarillos girando detrás de la placa (no bajan más que un poco de la placa: no tapan a nadie) */
+.r01-rayos { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: calc(var(--u) * -17) 0 0 calc(var(--u) * -17); z-index: -2; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 225, 74, .75) 0 6deg, transparent 6deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 14%, transparent 58%); mask: radial-gradient(circle, #000 14%, transparent 58%);
+  animation: r01RayosEntra .45s cubic-bezier(.3, 1.5, .5, 1) both, r01Gira 9s linear infinite; }
+@keyframes r01RayosEntra { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes r01Gira { to { rotate: 360deg; } }
+/* A: focos de marquesina alrededor de la placa, que corren */
+.r01-focos { position: absolute; inset: calc(var(--u) * -1.1); pointer-events: none; border-radius: calc(var(--u) * 2.8); }
+.r01-focos::before, .r01-focos::after { content: ""; position: absolute; inset: 0; --foco: radial-gradient(circle, #fffbe0 0 22%, #ffd21e 30% 42%, transparent 50%);
+  background: var(--foco) 0 0 / calc(var(--u) * 1.9) calc(var(--u) * 1.9) repeat-x, var(--foco) 0 100% / calc(var(--u) * 1.9) calc(var(--u) * 1.9) repeat-x,
+    var(--foco) 0 0 / calc(var(--u) * 1.9) calc(var(--u) * 1.9) repeat-y, var(--foco) 100% 0 / calc(var(--u) * 1.9) calc(var(--u) * 1.9) repeat-y;
+  animation: r01Titila .36s steps(1) infinite; }
+.r01-focos::after { background-position: calc(var(--u) * .95) 0, calc(var(--u) * .95) 100%, 0 calc(var(--u) * .95), 100% calc(var(--u) * .95); animation-delay: .18s; }
+@keyframes r01Titila { 0% { opacity: 1; } 50% { opacity: .15; } }
+/* chispitas de 4 puntas que saltan alrededor de la placa */
+.r01-chispas { position: absolute; inset: 0; pointer-events: none; }
+.r01-chispas i { position: absolute; width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); background: #fff6c0; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: r01Chispa 1.1s ease-out infinite; }
+@keyframes r01Chispa { 0% { opacity: 0; transform: scale(0) rotate(0); } 25% { opacity: 1; transform: scale(1.2) rotate(45deg); } 60%, 100% { opacity: 0; transform: scale(.2) rotate(90deg); } }
+/* B: sello de recortes: base de papel azul rasgado, letras amarillas que caen de a una */
+:is(#cabMedidor, .r01-medidor).r01-salioB.salio::before { border: none; border-radius: 0; background: #00164a;
+  clip-path: polygon(0 8%, 6% 0, 18% 6%, 31% 1%, 44% 7%, 58% 0, 71% 5%, 84% 0, 100% 6%, 97% 50%, 100% 92%, 88% 100%, 74% 94%, 60% 100%, 46% 95%, 31% 100%, 17% 94%, 4% 100%, 2% 52%);
+  box-shadow: none; }
+:is(#cabMedidor, .r01-medidor).r01-salioB.salio .gran { text-shadow: none; animation: none; font-size: 0; padding: calc(var(--u) * .5) 0; }
+:is(#cabMedidor, .r01-medidor).r01-salioB.salio .gran::after { display: none; }
+.r01-salioB .gran .r01-l { --w: 4.1; --h: 5.2; --fs: 4.4; animation: r01Sello .32s cubic-bezier(.3, 1.6, .5, 1) both, r01Tiembla 1.1s steps(1) infinite;
+  animation-delay: calc(var(--i) * .06s), calc(.5s + var(--i) * .13s); }
+.r01-salioB .gran { filter: drop-shadow(0 calc(var(--u) * .4) 0 rgba(0, 0, 0, .5)); }
+@keyframes r01Sello { 0% { transform: scale(2.4) rotate(calc(var(--rot) * 4)); opacity: 0; } 100% { transform: scale(1) rotate(var(--rot)); opacity: 1; } }
+.r01-salioB .r01-rayos { background: repeating-conic-gradient(from 4deg, #ffe14a 0 9deg, transparent 9deg 22deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 46%); mask: radial-gradient(circle, #000 12%, transparent 46%);
+  animation: r01RayosEntra .45s cubic-bezier(.3, 1.5, .5, 1) both, r01Gira 14s linear infinite reverse; }
+.r01-papelitos { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.r01-papelitos i { position: absolute; width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.6); background: var(--bg) center / cover; opacity: 0;
+  animation: r01Papelito 1.5s cubic-bezier(.15, .7, .4, 1) var(--d, 0s) both; }
+@keyframes r01Papelito { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--u) * var(--dx)), calc(var(--u) * var(--dy))) rotate(var(--r)); } }
+
+/* ---------------------------------------------------------------- R01-14 golpe de luz del escenario (encima de la imagen,
+   debajo de los carteles; colores con transparencia, porque #cab no se mezcla con el 3D: no puede "sumar" luz de verdad) */
+.r01-luz { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.r01-luz::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 calc(var(--u) * 7) rgba(255, 205, 60, .55); opacity: 0; }
+.r01-luz.va::after { animation: r01Borde 1.3s ease-out both; }
+@keyframes r01Borde { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+/* A: dos cañones desde las esquinas de arriba que apuntan a la placa y se cruzan */
+.r01-luz i { position: absolute; top: calc(var(--u) * -4); width: calc(var(--u) * 16); height: calc(var(--u) * 26); opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 240, 170, .55), rgba(255, 225, 74, .12) 70%, transparent);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); transform-origin: 50% 0; filter: blur(calc(var(--u) * .4)); }
+.r01-luz i:nth-child(1) { left: calc(var(--u) * -2); --a0: -48deg; --a1: -30deg; }
+.r01-luz i:nth-child(2) { right: calc(var(--u) * -2); --a0: 48deg; --a1: 30deg; }
+.r01-luz.va.A i { animation: r01Canon 1.3s ease-out both; }
+@keyframes r01Canon { 0% { opacity: 0; transform: rotate(var(--a0)); } 15% { opacity: 1; } 60% { opacity: .8; transform: rotate(var(--a1)); } 100% { opacity: 0; transform: rotate(var(--a1)); } }
+/* B: un golpe de luz cálida desde arriba (cenital) que titila dos veces */
+.r01-luz b { position: absolute; left: -20%; right: -20%; top: -30%; height: 70%; opacity: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 232, 140, .55), rgba(255, 210, 60, .18) 45%, transparent 70%); }
+.r01-luz.va.B b { animation: r01Cenital 1.2s ease-out both; }
+@keyframes r01Cenital { 0% { opacity: 0; } 10% { opacity: 1; } 22% { opacity: .35; } 34% { opacity: .95; } 100% { opacity: 0; } }

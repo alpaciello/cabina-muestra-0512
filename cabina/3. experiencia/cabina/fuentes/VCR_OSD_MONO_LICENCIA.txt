@@ -1,0 +1,5 @@
+VCR OSD Mono (regular) — autor: Riciery Leal (mrmanet).
+Bajada el 04/12/2026 de dafont.com (https://www.dafont.com/vcr-osd-mono.font), donde figura como "100% Free"
+(libre para uso personal y comercial). El zip de dafont trae solo el .ttf (VCR_OSD_MONO_1.001.ttf), sin texto de
+licencia aparte: esta nota deja constancia de dónde salió y con qué licencia figuraba.
+Uso en la cabina: "ESTATUA!", el número de la cuenta, el ENCAJE y ¡SALIÓ! (cabina.css, v0.9).

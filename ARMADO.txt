@@ -1,0 +1,5 @@
+Carpeta de la muestra armada el 5/12/2026, 08:22:16
+desde: D:\AL PACIELLO\2. projects\1. 2026\9. OCTUBRE\00. PREPARACION MUESTRA\SPOT CABINA\Cabina-main
+con: Cabina-main/3. experiencia/_herramientas/armar_paquete_muestra.js
+cabina: 385 archivos, 164.4 MB · la página dice: cabina v0.11 (revisión 01)
+la anterior quedó en: _paquetes_anteriores\CABINA_MUESTRA_0512_20261205_0822
